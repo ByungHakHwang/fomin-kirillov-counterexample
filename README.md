@@ -1,0 +1,34 @@
+# A counterexample to the Fomin–Kirillov nonnegativity conjecture
+
+This repository contains the paper *A counterexample to the Fomin–Kirillov nonnegativity
+conjecture* by Byung-Hak Hwang, and a Lean 4 formalization of its main results.
+
+Fomin and Kirillov conjectured that every Schubert polynomial 𝔖_w, evaluated at the Dunkl
+elements θ_1, …, θ_n of the Fomin–Kirillov algebra E_n, is a nonnegative integer combination of
+monomials in the generators [ij] with i < j. The paper shows that this fails for n = 8 and
+w = 16723458, even with nonnegative rational coefficients.
+
+## Contents
+
+- `paper.pdf`: the paper.
+- `formalization/`: a Lean 4 formalization of Sections 1–5 of the paper, built on Mathlib. Every
+  theorem, lemma, proposition and corollary of these sections is proved, with no `sorry` and only
+  the standard axioms. The main theorem is `FKNonneg.Paper.thm_main` in
+  `formalization/FKNonneg/Paper.lean`. See `formalization/README.md`, and
+  `formalization/MAPPING.md` for the correspondence with the paper.
+
+## Checking the formalization
+
+Install [elan](https://github.com/leanprover/elan), then run
+
+```sh
+cd formalization
+lake exe cache get
+lake build
+```
+
+## License
+
+The code in `formalization/` is licensed under the Apache License 2.0 (see
+`formalization/LICENSE`). The paper (`paper.pdf`) is not covered by this license. All rights
+reserved.
