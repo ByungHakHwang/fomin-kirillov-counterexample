@@ -7,8 +7,8 @@ import Mathlib.Tactic.NoncommRing
 # The cyclic identity and the case of a single first index
 
 For an index `j` and distinct indices `u₁, …, u_m` different from `j`, `cyclic_sum` shows that the
-sum over `r` of `[j u_r][j u_{r+1}] ⋯ [j u_m][j u₁] ⋯ [j u_{r-1}] · [j u_r]` vanishes. Averaging it
-over rotations, which needs characteristic zero, gives `rowSum_mul_sum_NL`, and from it
+sum over `r` of `[j u_r][j u_{r+1}] ⋯ [j u_m][j u₁] ⋯ [j u_{r-1}] · [j u_r]` vanishes. Summing it
+over the rotation classes of arrangements gives `rowSum_mul_sum_NL`, and from it
 `single_row_pieri`, the case `ρ = []` of the recursion `theoremT` in `FKNonneg.Pieri.TheoremT`.
 -/
 
@@ -232,18 +232,85 @@ theorem cyclic_sum (R : Type*) [CommRing R] {n : ℕ} (j : Fin n) (u : List (Fin
     Fin.sum_univ_eq_sum_range (fun r => xRow R j (u.drop r) * xRow R j (u.take (r + 1)))]
   exact cycSum_eq_zero R j _ u rfl hu
 
+/-- The arrangements of a set `B ∋ m` are the rotations of the arrangements that start with `m`:
+`(q, r) ↦ q` rotated by `r` is a bijection onto `perms B` from the pairs of an arrangement `q`
+starting with `m` and `r < |B|`. -/
+theorem sum_perms_eq_sum_rotate {M : Type*} [AddCommMonoid M] {n : ℕ} (B : Finset (Fin n))
+    {m : Fin n} (hm : m ∈ B) (F : List (Fin n) → M) :
+    ∑ q ∈ perms B, F q =
+      ∑ q ∈ (perms B).filter (fun q => q.head? = some m), ∑ r ∈ Finset.range B.card,
+        F (q.rotate r) := by
+  set L := B.card with hL
+  have hLpos : 0 < L := Finset.card_pos.mpr ⟨m, hm⟩
+  have hrot : ∀ q ∈ perms B, ∀ r, q.rotate r ∈ perms B := by
+    intro q hq r
+    have hq' := (mem_perms B q).mp hq
+    exact (mem_perms B _).mpr ⟨List.nodup_rotate.mpr hq'.1,
+      (List.toFinset_eq_of_perm _ _ (List.rotate_perm q r)).trans hq'.2⟩
+  have hmem : ∀ q ∈ perms B, m ∈ q := fun q hq =>
+    List.mem_toFinset.mp (((mem_perms B q).mp hq).2 ▸ hm)
+  have hmod : ∀ r, r < L → (r + (L - r) % L) % L = 0 := by
+    intro r hr
+    rcases Nat.eq_zero_or_pos r with rfl | hr0
+    · simp
+    · rw [Nat.mod_eq_of_lt (by omega : L - r < L), Nat.add_sub_cancel' hr.le, Nat.mod_self]
+  have hrot0 : ∀ q ∈ perms B, ∀ r, r < L → (q.rotate r).rotate ((L - r) % L) = q := by
+    intro q hq r hr
+    rw [List.rotate_rotate, ← List.rotate_mod, length_of_mem_perms hq, ← hL, hmod r hr,
+      List.rotate_zero]
+  rw [← Finset.sum_product']
+  symm
+  refine Finset.sum_nbij' (fun x => x.1.rotate x.2)
+    (fun p => (p.rotate (p.idxOf m), (L - p.idxOf m) % L)) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
+  · rintro ⟨q, r⟩ hx
+    simp only [Finset.mem_product, Finset.mem_filter] at hx
+    exact hrot q hx.1.1 r
+  · intro p hp
+    have hi : p.idxOf m < L := by
+      rw [hL, ← length_of_mem_perms hp]; exact List.idxOf_lt_length_of_mem (hmem p hp)
+    simp only [Finset.mem_product, Finset.mem_filter, Finset.mem_range]
+    refine ⟨⟨hrot p hp _, ?_⟩, Nat.mod_lt _ hLpos⟩
+    rw [List.head?_rotate (by rw [length_of_mem_perms hp]; exact hi)]
+    exact List.getElem?_idxOf (hmem p hp)
+  · rintro ⟨q, r⟩ hx
+    simp only [Finset.mem_product, Finset.mem_filter, Finset.mem_range] at hx
+    obtain ⟨⟨hq, hhead⟩, hr⟩ := hx
+    have hlen : (q.rotate r).length = L := by rw [List.length_rotate, length_of_mem_perms hq]
+    have hidx : (q.rotate r).idxOf m = (L - r) % L := by
+      have hlt : (L - r) % L < (q.rotate r).length := by rw [hlen]; exact Nat.mod_lt _ hLpos
+      have hget : (q.rotate r)[(L - r) % L]'hlt = m := by
+        rw [List.getElem_rotate]
+        have h0 : ((L - r) % L + r) % q.length = 0 := by
+          rw [length_of_mem_perms hq, ← hL, Nat.add_comm]; exact hmod r hr
+        have hq0 : 0 < q.length := by rw [length_of_mem_perms hq]; exact hLpos
+        simp only [h0]
+        cases q with
+        | nil => simp at hq0
+        | cons a q => simpa using hhead
+      rw [← hget]
+      exact List.Nodup.idxOf_getElem (List.nodup_rotate.mpr ((mem_perms B q).mp hq).1) _ _
+    simp only [hidx, Prod.mk.injEq]
+    refine ⟨hrot0 q hq r hr, ?_⟩
+    rcases Nat.eq_zero_or_pos r with rfl | hr0
+    · simp
+    · rw [Nat.mod_eq_of_lt (by omega : L - r < L), Nat.sub_sub_self hr.le, Nat.mod_eq_of_lt hr]
+  · intro p hp
+    have hi : p.idxOf m < L := by
+      rw [hL, ← length_of_mem_perms hp]; exact List.idxOf_lt_length_of_mem (hmem p hp)
+    exact hrot0 p hp _ hi
+
 /-- For a finite set `B ∌ j`, the sum of `x_j(q) · [j q₁]` over the arrangements `q` of `B`
-vanishes. The proof averages `cyclic_sum` over the rotations of `q`, which needs characteristic
-zero. -/
-theorem headRepeat_sum (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n)
+vanishes. The proof splits the arrangements into rotation classes (`sum_perms_eq_sum_rotate`), and
+the sum over each class vanishes by `cyclic_sum`. -/
+theorem headRepeat_sum (R : Type*) [CommRing R] {n : ℕ} (j : Fin n)
     (B : Finset (Fin n)) (hj : j ∉ B) :
-    ∑ q ∈ (NL B).filter (fun q => q.length = B.card), xRow K j q * br K j (q.headD j) = 0 := by
-  change ∑ q ∈ perms B, xRow K j q * br K j (q.headD j) = 0
-  set F : List (Fin n) → FKAlg K n := fun q => xRow K j q * br K j (q.headD j) with hF
+    ∑ q ∈ (NL B).filter (fun q => q.length = B.card), xRow R j q * br R j (q.headD j) = 0 := by
+  change ∑ q ∈ perms B, xRow R j q * br R j (q.headD j) = 0
+  set F : List (Fin n) → FKAlg R n := fun q => xRow R j q * br R j (q.headD j) with hF
   change ∑ q ∈ perms B, F q = 0
-  rcases Nat.eq_zero_or_pos B.card with h0 | hpos
+  rcases B.eq_empty_or_nonempty with rfl | ⟨m, hm⟩
   · refine Finset.sum_eq_zero fun q hq => ?_
-    have hl : q = [] := List.length_eq_zero_iff.mp ((length_of_mem_perms hq).trans h0)
+    have hl : q = [] := List.length_eq_zero_iff.mp (by simpa using length_of_mem_perms hq)
     simp [hF, hl, br_self]
   -- every rotation-orbit sum vanishes (`cyclic_sum`)
   have horbit : ∀ q ∈ perms B, ∑ r ∈ Finset.range B.card, F (q.rotate r) = 0 := by
@@ -251,21 +318,16 @@ theorem headRepeat_sum (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n)
     have hq' := (mem_perms B q).mp hq
     have hjq : j ∉ q := fun h => hj (hq'.2 ▸ List.mem_toFinset.mpr h)
     rw [← length_of_mem_perms hq, ← Fin.sum_univ_eq_sum_range (fun r => F (q.rotate r))]
-    rw [← cyclic_sum K j q (List.nodup_cons.mpr ⟨hjq, hq'.1⟩)]
+    rw [← cyclic_sum R j q (List.nodup_cons.mpr ⟨hjq, hq'.1⟩)]
     refine Finset.sum_congr rfl fun r _ => ?_
     simp only [hF, List.headD_eq_head?_getD, List.head?_rotate r.2, List.get_eq_getElem,
       List.getElem?_eq_getElem r.2, Option.getD_some]
-  have hsum : B.card • ∑ q ∈ perms B, F q = 0 := by
-    rw [← Finset.card_range B.card, ← Finset.sum_const]
-    rw [Finset.sum_congr rfl fun r hr =>
-      (sum_perms_rotate B r (Finset.mem_range.mp hr).le F).symm, Finset.sum_comm]
-    exact Finset.sum_eq_zero horbit
-  rw [← Nat.cast_smul_eq_nsmul K] at hsum
-  exact (smul_eq_zero.mp hsum).resolve_left (by exact_mod_cast hpos.ne')
+  rw [sum_perms_eq_sum_rotate B hm F]
+  exact Finset.sum_eq_zero fun q hq => horbit q (Finset.mem_filter.mp hq).1
 
 /-- `(Σ_{s ∈ B} [j s]) · Σ_q x_j(q) = 0`, where `q` runs over the arrangements of a finite set
 `B ∌ j`. -/
-theorem rowSum_mul_sum_NL (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n)
+theorem rowSum_mul_sum_NL (K : Type*) [CommRing K] {n : ℕ} (j : Fin n)
     (B : Finset (Fin n)) (hj : j ∉ B) :
     (∑ s ∈ B, br K j s) * ∑ q ∈ (NL B).filter (fun q => q.length = B.card), xRow K j q = 0 := by
   change (∑ s ∈ B, br K j s) * ∑ q ∈ perms B, xRow K j q = 0
@@ -299,7 +361,7 @@ theorem rowSum_mul_sum_NL (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin 
 
 /-- For `j ∉ A`, `Σ_{|q| = r+1} x_j(q) = (Σ_{s ∈ A} [j s]) · Σ_{|q| = r} x_j(q)`, the sums over
 `q ∈ NL(A)`. This is the case `ρ = []` of `theoremT`. -/
-theorem single_row_pieri (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n)
+theorem single_row_pieri (K : Type*) [CommRing K] {n : ℕ} (j : Fin n)
     (A : Finset (Fin n)) (hj : j ∉ A) (r : ℕ) :
     ∑ q ∈ (NL A).filter (fun q => q.length = r + 1), xRow K j q =
       (∑ s ∈ A, br K j s) * ∑ q ∈ (NL A).filter (fun q => q.length = r), xRow K j q := by

@@ -320,7 +320,7 @@ theorem Pr_cons_insert (R : Type*) [CommRing R] {n : ℕ} (i j : Fin n) (ρ : Li
 
 /-- The recursion `P(ρ ++ [j]; A; r+1) = P(ρ; A ∪ {j}; r+1) + Θ_j(ρ; A) · P(ρ ++ [j]; A; r)`
 for distinct `ρ`, `j ∉ ρ` and `A` disjoint from `ρ` and `j`. No order on `ρ` is needed. -/
-theorem theoremT (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n) (ρ : List (Fin n))
+theorem theoremT (K : Type*) [CommRing K] {n : ℕ} (j : Fin n) (ρ : List (Fin n))
     (A : Finset (Fin n)) (hρ : ρ.Nodup) (hj : j ∉ ρ) (hA : ∀ s ∈ A, s ≠ j ∧ s ∉ ρ) (r : ℕ) :
     Pr K (ρ ++ [j]) A (r + 1) = Pr K ρ (insert j A) (r + 1) + ThetaPart K j ρ A * Pr K (ρ ++ [j]) A r := by
   induction ρ generalizing A r with
@@ -385,7 +385,7 @@ theorem theoremT (K : Type*) [Field K] [CharZero K] {n : ℕ} (j : Fin n) (ρ : 
 
 /-- `P_{m+1}(r+1) = P_m(r+1) + θ_{m+1} P_{m+1}(r)` for `m < n`, where `θ_{m+1}` is
 `thetaN K n m` (0-based index `m`). -/
-theorem Pblk_succ (K : Type*) [Field K] [CharZero K] (n m r : ℕ) (hm : m < n) :
+theorem Pblk_succ (K : Type*) [CommRing K] (n m r : ℕ) (hm : m < n) :
     Pblk K n (m + 1) (r + 1) = Pblk K n m (r + 1) + thetaN K n m * Pblk K n (m + 1) r := by
   have hrows : (List.finRange n).filter (fun i : Fin n => (i : ℕ) < m + 1) =
       (List.finRange n).filter (fun i : Fin n => (i : ℕ) < m) ++ [(⟨m, hm⟩ : Fin n)] := by

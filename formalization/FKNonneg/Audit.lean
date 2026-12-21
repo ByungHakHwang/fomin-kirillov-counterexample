@@ -29,6 +29,7 @@ literal would give a shorter word.
 #assert_std_axioms FKNonneg.Paper.conj_FK_iff
 #assert_std_axioms FKNonneg.Paper.thm_main
 #assert_std_axioms FKNonneg.Paper.not_conj_FK
+#assert_std_axioms FKNonneg.Paper.grassmannian_minimal
 #assert_std_axioms FKNonneg.Paper.schurTheta_twoRow_eq_schubertTheta
 #assert_std_axioms FKNonneg.Paper.thm_family
 #assert_std_axioms FKNonneg.Paper.family_counterexample
@@ -37,6 +38,7 @@ literal would give a shorter word.
 #assert_std_axioms FKNonneg.Paper.counterexample_of_le
 #assert_std_axioms FKNonneg.Paper.cor_sharp
 #assert_std_axioms FKNonneg.Paper.example_wConj
+#assert_std_axioms FKNonneg.Paper.eq_triangle
 #assert_std_axioms FKNonneg.Paper.wordPerm_def
 #assert_std_axioms FKNonneg.Paper.degProj_mono
 #assert_std_axioms FKNonneg.Paper.Eplus_homogeneous
@@ -118,6 +120,28 @@ literal would give a shorter word.
 #assert_std_axioms FKNonneg.Paper.twoRow_conjugate
 #assert_std_axioms FKNonneg.Paper.cor_conjugate
 #assert_std_axioms FKNonneg.Paper.conjugate_counterexample
+#assert_std_axioms FKNonneg.Paper.thm_three
+#assert_std_axioms FKNonneg.Paper.rho_def
+#assert_std_axioms FKNonneg.Paper.prRho_mono
+#assert_std_axioms FKNonneg.Paper.prRho_positive
+#assert_std_axioms FKNonneg.Paper.closed_iff
+#assert_std_axioms FKNonneg.Paper.closure_spec
+#assert_std_axioms FKNonneg.Paper.eq_split
+#assert_std_axioms FKNonneg.Paper.closed_inner_iff
+#assert_std_axioms FKNonneg.Paper.split_bijection
+#assert_std_axioms FKNonneg.Paper.fU_def
+#assert_std_axioms FKNonneg.Paper.lem_swap
+#assert_std_axioms FKNonneg.Paper.lem_swap_proof
+#assert_std_axioms FKNonneg.Paper.free_def
+#assert_std_axioms FKNonneg.Paper.eq_free
+#assert_std_axioms FKNonneg.Paper.eq_free_sums
+#assert_std_axioms FKNonneg.Paper.lem_tree_free
+#assert_std_axioms FKNonneg.Paper.lem_tree
+#assert_std_axioms FKNonneg.Paper.lem_connected
+#assert_std_axioms FKNonneg.Paper.three_factor
+#assert_std_axioms FKNonneg.Paper.three_LR
+#assert_std_axioms FKNonneg.Paper.three_part
+#assert_std_axioms FKNonneg.Paper.cor_small
 
 /-! ### The main results -/
 
@@ -126,6 +150,8 @@ literal would give a shorter word.
 #print axioms FKNonneg.Paper.thm_family
 #print axioms FKNonneg.Paper.cor_sharp
 #print axioms FKNonneg.Paper.cor_conjugate
+#print axioms FKNonneg.Paper.thm_three
+#print axioms FKNonneg.Paper.cor_small
 
 /-! ### Word literals -/
 

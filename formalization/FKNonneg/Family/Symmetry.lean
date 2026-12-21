@@ -94,7 +94,7 @@ theorem omegaAut_evalTheta (R : Type*) [CommRing R] {n k : ℕ} (hkn : k ≤ n)
   simpa using this
 
 /-- `ω(e_d(θ_1, …, θ_k)) = h_d(θ_1, …, θ_{n-k})`. -/
-theorem omegaAut_evalTheta_esymm (K : Type*) [Field K] [CharZero K] {n k : ℕ} (hkn : k ≤ n) (d : ℕ) :
+theorem omegaAut_evalTheta_esymm (K : Type*) [CommRing K] {n k : ℕ} (hkn : k ≤ n) (d : ℕ) :
     omegaAut K n (evalTheta K n (fun i : Fin k => (i : ℕ)) (esymm (Fin k) K d)) =
       evalTheta K n (fun i : Fin (n - k) => (i : ℕ)) (hsymm (Fin (n - k)) K d) := by
   rw [omegaAut_evalTheta K hkn, aeval_neg_X_esymm, map_smul]
@@ -110,7 +110,7 @@ theorem omegaAut_evalTheta_esymm (K : Type*) [Field K] [CharZero K] {n k : ℕ} 
     ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
 
 /-- `ω(e_m(θ_1, …, θ_k)) = h_m(θ_1, …, θ_{n-k})` for `m ∈ ℤ`. -/
-theorem omegaAut_evalTheta_esymmInt (K : Type*) [Field K] [CharZero K] {n k : ℕ} (hkn : k ≤ n)
+theorem omegaAut_evalTheta_esymmInt (K : Type*) [CommRing K] {n k : ℕ} (hkn : k ≤ n)
     (m : ℤ) :
     omegaAut K n (evalTheta K n (fun i : Fin k => (i : ℕ)) (Port.esymmInt (Fin k) K m)) =
       evalTheta K n (fun i : Fin (n - k) => (i : ℕ)) (TauCeti.hsymmInt (Fin (n - k)) K m) := by
@@ -157,7 +157,7 @@ open FKAlg in
 /-- Lemma 5.9, last assertion: `ω(s_μ(θ_1, …, θ_k)) = s_{μ'}(θ_1, …, θ_{n-k})` for every
 partition `μ` (the paper's `λ`), without the hypothesis that `μ` fits in the `k × (n-k)`
 rectangle. -/
-theorem lem_symmetry (K : Type*) [Field K] [CharZero K] {m : ℕ} (μ : m.Partition) (n k : ℕ)
+theorem lem_symmetry (K : Type*) [CommRing K] {m : ℕ} (μ : m.Partition) (n k : ℕ)
     (hk : 1 ≤ k) (hkn : k < n) :
     omegaAut K n (schurTheta K n k μ) = schurTheta K n (n - k) μ.conjugate := by
   have _ := hk  -- `1 ≤ k` is not needed (the identity also holds for `k = 0`)

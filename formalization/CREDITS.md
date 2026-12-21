@@ -7,7 +7,8 @@
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | `56a005855ea17e0b0958f73ec801ae140b0a1679` (tag `v4.35.0`) | Apache-2.0 |
 | [Tau Ceti](https://github.com/TauCetiProject/TauCeti) | `040e460d13a512f97280ca701265d75f71114490` (tag `v4.35.0+patch1`) | Apache-2.0 |
 
-Tau Ceti provides Schur polynomials and the Jacobi–Trudi identity. All revisions, including those
+Tau Ceti provides Schur polynomials, the Jacobi–Trudi identity and the factorization of full
+columns. All revisions, including those
 of Mathlib's own dependencies, are pinned in `lake-manifest.json`.
 
 ## Code ported from Tau Ceti

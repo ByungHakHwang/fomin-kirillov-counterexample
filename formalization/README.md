@@ -1,10 +1,10 @@
 # FKNonneg
 
-A Lean 4 formalization of Sections 1–5 of the paper *A counterexample to the Fomin–Kirillov
-nonnegativity conjecture*, built on Mathlib.
+A Lean 4 formalization of Sections 1–5 and Appendix A of the paper *A counterexample to the
+Fomin–Kirillov nonnegativity conjecture*, built on Mathlib.
 
-Every theorem, lemma, proposition and corollary of Sections 1–5 is stated and proved, and so are
-Remarks 4.3 and 5.8 and the definitions, examples and tables that the proofs use. This includes
+Every theorem, lemma, proposition and corollary of Sections 1–5 and Appendix A is stated and
+proved, and so are Remarks 4.3 and 5.8 and the definitions, examples and tables that the proofs use. This includes
 the results the paper cites and uses as steps: the Pieri formula of Postnikov, Macdonald's formula
 for Schubert polynomials of Grassmannian permutations, and the commutation of the Dunkl elements.
 Sections 6 (the Nichols–Woronowicz algebra) and 7 (consequences for related conjectures) are not
@@ -69,6 +69,7 @@ Versions (pinned in `lake-manifest.json`): Lean `v4.35.0`, Mathlib
 | `FKNonneg/Degree8` | Lemmas 3.2 and 3.3, the forms `φ_i` and `ψ`, Proposition 3.4 |
 | `FKNonneg/Main` | Lemma 4.1, Tables 2 and 3, Proposition 4.2, Theorem 1.2, Remark 4.3 |
 | `FKNonneg/Family` | Section 5 |
+| `FKNonneg/Appendix` | Appendix A: the grading by set partitions, closed sets, Lemmas A.2–A.4, Theorem A.1, Corollary A.5 |
 | `FKNonneg/Port/TauCeti` | the dual Jacobi–Trudi identity, ported from Tau Ceti |
 | `FKNonneg/Vendor/SchubertLift` | Schubert polynomials and divided differences, from SchubertLift |
 | `FKNonneg/Paper.lean` | the results of the paper, in order |

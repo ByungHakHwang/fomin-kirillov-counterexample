@@ -195,7 +195,7 @@ open scoped Classical in
 /-- Theorem 2.1 ([Pos99, Theorem 3.1], classical case): `e_r(θ_I)` is the sum of
 `[a₁b₁] ⋯ [a_rb_r]` over the injective `a` with values in `I` and the monotone `b` with values in
 `Iᶜ`. -/
-theorem pieri (K : Type*) [Field K] [CharZero K] (n : ℕ) (I : Finset (Fin n)) (r : ℕ) :
+theorem pieri (K : Type*) [CommRing K] (n : ℕ) (I : Finset (Fin n)) (r : ℕ) :
     eThetaSet K n I r =
       ∑ a : Fin r → Fin n, ∑ b : Fin r → Fin n,
         if Function.Injective a ∧ (∀ t, a t ∈ I) ∧ Monotone b ∧ (∀ t, b t ∉ I) then
