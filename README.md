@@ -1,7 +1,8 @@
 # A counterexample to the Fomin–Kirillov nonnegativity conjecture
 
 This repository contains the paper *A counterexample to the Fomin–Kirillov nonnegativity
-conjecture* by Byung-Hak Hwang, and a Lean 4 formalization of its main results.
+conjecture* by Byung-Hak Hwang, a Lean 4 formalization of its main results, and Python scripts
+for the computations in the paper.
 
 Fomin and Kirillov conjectured that every Schubert polynomial 𝔖_w, evaluated at the Dunkl
 elements θ_1, …, θ_n of the Fomin–Kirillov algebra E_n, is a nonnegative integer combination of
@@ -18,6 +19,9 @@ for a Grassmannian permutation.
   the standard axioms. The main theorem is `FKNonneg.Paper.thm_main` in
   `formalization/FKNonneg/Paper.lean`. See `formalization/README.md`, and
   `formalization/MAPPING.md` for the correspondence with the paper.
+- `computations/`: Python scripts that find the five permutations of Table 1, check the
+  counterexample independently, and compute the matrix of s_(4,4)(θ_1, θ_2, θ_3) on ℚ[S_8]
+  (Sections 1 and 7). See `computations/README.md`.
 
 ## Checking the formalization
 
@@ -31,6 +35,6 @@ lake build
 
 ## License
 
-The code in `formalization/` is licensed under the Apache License 2.0 (see
-`formalization/LICENSE`). The paper (`paper.pdf`) is not covered by this license. All rights
-reserved.
+The code in `formalization/` and `computations/` is licensed under the Apache License 2.0 (see
+`formalization/LICENSE` and `computations/LICENSE`). The paper (`paper.pdf`) is not covered by
+this license. All rights reserved.
